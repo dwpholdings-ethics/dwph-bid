@@ -120,7 +120,6 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 16px 40p
 <li>각 물품은 <b>기간 중 1회만 입찰</b>할 수 있으며, 제출한 입찰가는 수정하거나 취소할 수 없습니다.</li>
 <li>여러 물품에 입찰할 수 있습니다. (물품마다 1회씩)</li>
 <li>입찰가는 물품별 <b>입찰 시작가 이상</b>, 원 단위로 입력해 주세요.</li>
-<li><b>매일 오전 9시 30분</b>에 그때까지의 물품별 <b>최고 입찰가가 이 페이지에 공개</b>됩니다. 공개된 최고가가 있는 물품은 <b>그 금액보다 높게</b> 입찰해야 합니다.</li>
 <li>시장 최저가는 네이버, 쿠팡 판매 최저가 기준입니다. 제품 실물은 동화약품 본사 10층에서 보실 수 있습니다.</li>
 <li>낙찰자는 최종 낙찰 공지 후 <b>12월 7일(월)까지 지정 계좌로 입금</b>해 주세요. 기한 내 미입금 시 당첨권은 차순위자에게 자동 승계됩니다.</li>
 </ul>
@@ -278,8 +277,6 @@ async function checkServer(){
     const d = await r.json();
     state.connected = true;
     state.open = !!d.open;
-    state.highest = {}; Object.keys(d.highest || {}).forEach(k => state.highest[Number(k)] = Number(d.highest[k]));
-    state.highLabel = d.highestLabel || "";
     renderGrid();
     if (d.testMode) setStatus("[테스트 모드] 기간과 관계없이 제출됩니다. 실제 오픈 전에 테스트 모드를 꺼 주세요.", "");
     else if (d.open) setStatus("지금 입찰할 수 있습니다. 입찰 마감: 12월 3일(목) " + (d.closeLabel || ""), "ok");
